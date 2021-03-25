@@ -1,1 +1,3 @@
-[EAC](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
+Table Of Contents:
+
+[EAC in Rust](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
