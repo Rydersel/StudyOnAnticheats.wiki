@@ -43,8 +43,10 @@ This is just incorrect, I have seen a lot of people claiming this method to work
 
 
 
+
 Using Geforce Now:
 
+One known bypass to EAC's HWID ban system is using Nvidia's cloud gaming service. Since you are streaming the game from a different computer EAC is unable to match you with a blacklisted HWID. Since EAC and Facepunch specifically would lose a lot of users by banning the use of Geforce Now completely it is still safe to use. This method does have cons though with the main one being that unless you have great internet you will have a pretty crappy time.
 
 
 
