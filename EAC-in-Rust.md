@@ -4,3 +4,10 @@ Intro:
 
 Currently, there is a lot of confusion and false information about how the Easy Anti Cheat system works in relation to Rust. I hope through this guide to compile relevant information along with my own findings to create a definitive guide. I will be starting by mainly focussing on EAC's implementation in Rust specifically since I have the most personal experience with it but if this piece gets enough traction I will branch out into other games.
 
+What is EAC:
+
+EAC or Easy Anti Cheat is a kernel-based anti-cheat owned by Epic Games. It is employed in a variety of well-known games including Fortnite, Smite, Apex Legends, and of course Rust. Unlike anti-cheats like Valve's VAC while EAC is running users are unable to inject into games processes or attach any sort of debugger. Because the anti-cheat is running on a kernel-level it is able to detect a massive amount of potential modifications and exploitation being applied to said game.
+
+EAC's implementation in Rust:
+
+Each game that uses EAC uses a slightly different version of the anti-cheat which is modified to the developer's specific needs. This also means that if an exploit or 0day is found in one game EAC builds it won't affect the dozens of other games using this system. Though for obvious reasons Facepunch discloses as little information as possible on how they are implementing EAC into rust, through dumps and other various leaks throughout the years we are able to get a rough idea of how said system works.
