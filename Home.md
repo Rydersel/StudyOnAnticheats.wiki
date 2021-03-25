@@ -1,3 +1,5 @@
 Table Of Contents:
 
 [EAC in Rust](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
+
+[Cebrus in Rust](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
