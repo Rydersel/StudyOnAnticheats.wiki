@@ -29,6 +29,20 @@ What is EAC detecting:
 
 People are always debating what piece of hardware EAC is logging, the truth is it's not which piece, it's which pieces. Though not certain it is widely agreed that EAC logs and saves your storage device's serials (HDD or SSD). Less known though prooved through code dumps is that EAC also logs and saves users mac addresses, WMI, Registry, System Manufacturer, BIOS Version, BIOS Vendor, ComputerHardwareId, DriverDesc, and more. Though many of these can be changed with very little effort the idea is redundancy. All EAC needs is a couple of these values to match a blacklisted value for your account to be flagged.
 
+Myths:
+
+[EAC logs your GPU and CPU seriels]
+Considering the massive amount of known values EAC checks it is inevitable that there is false information circulating around. One of these is that EAC logs your graphic card and CPU's serial numbers. Though there is no evidence saying this is untrue there is also no evidence anywhere proving or even supporting this claim.
+
+[You can request to have your info removed from EAC's database due to GDPR laws]
+
+This is just incorrect, I have seen a lot of people claiming this method to work or claiming to have done this method themselves. This method consists of contacting EAC's support to request they remove your personal information from their databases on the grounds of the policies set in place by the General Data Protection Regulation. There are a couple of reasons this will not work. 
+1. No policies set in place by GDPR address most of the info EAC collects.
+2. When launching up Rust for the first time you agree to have this data collected from you.
+3. The people who work at EAC and Facepunch are not stupid.
+
+
+
 Using Geforce Now:
 
 
