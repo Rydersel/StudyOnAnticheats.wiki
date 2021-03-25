@@ -16,23 +16,11 @@ On startup, EAC does several basic checks which are pretty much standard on any 
 
 Listed below are modules that are known to be blacklisted by EAC:
 
-Dumper.dll,
-Glob.dll,
-mswsock.dll,
-perl512.dll,
-vmclientcore.dll,
-vmwarewui.dll,
-virtualbox.dll,
-qtcorevbox4.dll,
-vboxvmm.dll,
-netredirect.dll,
-atmfd.dll,
-cdd.dll,
-rdpdd.dll,
-vga.dll,
-workerdd.dll,
-msvbvm60.dll
+Dumper.dll, Glob.dll, mswsock.dll, perl512.dll, vmclientcore.dll, vmwarewui.dll, virtualbox.dll, qtcorevbox4.dll, vboxvmm.dll, netredirect.dll, atmfd.dll, cdd.dll, dpdd.dll, vga.dll, workerdd.dll, msvbvm60.dll
 
-Credits: Rake (Guided Hacking Admin)
+(Credit for Above list: Rake)
 
 
+HWID blacklisting/banning in Rust: 
+
+One of EAC's most well-known and most controversial features is its ability to not just ban a user's account but the actual hardware on their machine. This was created specifically for free games like Fortnite to prevent cheaters from infinitely creating new accounts. With this system said cheater in theory would have to buy a completely new computer in order to cheat again. Notice I said in theory though, as, with any type of Anti-Cheat, people will find a bypass. Cheaters began using programs to spoof their hardware's information (commonly referred to as the hardware's ID, HWID for short). Facepunch responded fast though upgrading their EAC to be able to detect most of the methods the HWID spoofers of the time were using and banning these users.
