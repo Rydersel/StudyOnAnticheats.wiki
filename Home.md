@@ -1,1 +1,1 @@
-[Main page](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
+[EAC](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
