@@ -64,12 +64,20 @@ One known bypass to EAC's HWID ban system is using Nvidia's cloud gaming service
 **HWID Registry Keys:**
 
 `HKEY_LOCAL_MACHINE\Hardware\Description\System\CentralProcessor\0`
+
 `HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 0\Target Id 0\Logical Unit Id 0`
+
 `Computer\HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SystemInformation`
+
 `Computer\HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS`
+
 `Computer\HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000`
+
 `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion`
+
 `Computer\HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\WindowsUpdate`
+
 `Registry\Machine\System\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0001`
+
 `Registry\Machine\Software\Microsoft\Windows NT\CurrentVersion\Windows Activation Technologies\AdminObject\Store`
 
