@@ -1,1 +1,1 @@
-Welcome to the FindingsOnEAC wiki!
+[Main page](https://github.com/Rydersel/FindingsOnEAC/wiki/EAC-in-Rust)
