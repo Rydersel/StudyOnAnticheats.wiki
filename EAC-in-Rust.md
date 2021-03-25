@@ -21,9 +21,18 @@ Dumper.dll, Glob.dll, mswsock.dll, perl512.dll, vmclientcore.dll, vmwarewui.dll,
 (Credit for Above list: Rake)
 
 
+Delayed Bans:
+
+EAC implements a similar system to other Anti-Cheats through scheduling bans for future dates. This is done so that cheat creators/users are unable to find what specifically is detected with their program. The time between when your account is marked to be banned and the time when your account is actually banned can be anywhere from 3 days to 3 weeks(the average times is around a week)
+
+
 HWID blacklisting/banning in Rust: 
 
 One of EAC's most well-known and most controversial features is its ability to not just ban a user's account but the actual hardware on their machine. This was created specifically for free games like Fortnite to prevent cheaters from infinitely creating new accounts. With this system said cheater in theory would have to buy a completely new computer in order to cheat again. Notice I said in theory though, as, with any type of Anti-Cheat, people will find a bypass. Cheaters began using programs to spoof their hardware's information (commonly referred to as the hardware's ID, HWID for short). Facepunch responded fast though upgrading their EAC to be able to detect most of the methods the HWID spoofers of the time were using and banning these users. Thus began the cat and mouse race of a new method of spoofing being discovered and EAC eventually patching it. This brings us to today where finding a truly undetected spoofer is quite rare and even the spoofers that are truly undetected end up getting detected every couple of weeks. 
+
+When does a user get HWID banned: 
+
+EAC does not always HWID ban a user, A user is HWID banned after 2-5 regular bans on the same HWID. This number can be higher or lower but the average is around 2-5.
 
 What is EAC detecting:
 
