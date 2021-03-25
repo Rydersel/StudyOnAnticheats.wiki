@@ -61,7 +61,7 @@ EAC does not IP ban at the moment due to the fact that many people's IP changes 
 
 One known bypass to EAC's HWID ban system is using Nvidia's cloud gaming service. Since you are streaming the game from a different computer EAC is unable to match you with a blacklisted HWID. Since EAC and Facepunch specifically would lose a lot of users by banning the use of Geforce Now completely it is still safe to use. This method does have cons though with the main one being that unless you have great internet you will have a pretty crappy time.
 
-**HWID Registry Keys:**
+**HWID Registry Key Locations:**
 
 `HKEY_LOCAL_MACHINE\Hardware\Description\System\CentralProcessor\0`
 
