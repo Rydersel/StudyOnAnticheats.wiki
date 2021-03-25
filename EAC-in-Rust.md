@@ -16,21 +16,21 @@ On startup, EAC does several basic checks which are pretty much standard on any 
 
 Listed below are modules that are known to be blacklisted by EAC:
 
-Dumper.dll
-Glob.dll
-mswsock.dll
-perl512.dll
-vmclientcore.dll
-vmwarewui.dll
-virtualbox.dll
-qtcorevbox4.dll
-vboxvmm.dll
-netredirect.dll
-atmfd.dll
-cdd.dll
-rdpdd.dll
-vga.dll
-workerdd.dll
+Dumper.dll,
+Glob.dll,
+mswsock.dll,
+perl512.dll,
+vmclientcore.dll,
+vmwarewui.dll,
+virtualbox.dll,
+qtcorevbox4.dll,
+vboxvmm.dll,
+netredirect.dll,
+atmfd.dll,
+cdd.dll,
+rdpdd.dll,
+vga.dll,
+workerdd.dll,
 msvbvm60.dll
 
 Credits: Rake (Guided Hacking Admin)
