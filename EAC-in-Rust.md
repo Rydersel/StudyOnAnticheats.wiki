@@ -95,4 +95,4 @@ One known bypass to EAC's HWID ban system is using Nvidia's cloud gaming service
         break;
     LOBYTE(v17) = 1;
     if ( !(unsigned int)strstr2((__int64)&a1, (const char *)(StringTable + 8061), v17) )// dbk64.sys
-    break;`
+    break;
