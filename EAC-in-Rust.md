@@ -10,4 +10,29 @@ EAC or Easy Anti Cheat is a kernel-based anti-cheat owned by Epic Games. It is e
 
 EAC's implementation in Rust:
 
-Each game that uses EAC uses a slightly different version of the anti-cheat which is modified to the developer's specific needs. This also means that if an exploit or 0day is found in one game EAC builds it won't affect the dozens of other games using this system. Though for obvious reasons Facepunch discloses as little information as possible on how they are implementing EAC into rust, through dumps and other various leaks throughout the years we are able to get a rough idea of how said system works.
+Each game that uses EAC uses a slightly different version of the anti-cheat which is modified to the developer's specific needs. This also means that if an exploit or 0day is found in one game EAC builds it won't affect the dozens of other games using this system. Though for obvious reasons Facepunch discloses as little information as possible on how they are implementing EAC into rust, through dumps and other various leaks throughout the years we are able to get a rough idea of how said system works. The following information below is based on community dumps and leaks and cannot be proved 100% accurate.
+
+On startup, EAC does several basic checks which are pretty much standard on any anti-cheat. These include checking if the application is running in a Virtual Machine, Checking internal application integrity, and checking for blacklisted modules, hooks. After this EAC moves to a semi-passive state where it will begin to actively monitor not only the game's process but your computer as a whole. 
+
+Listed below are modules that are known to be blacklisted by EAC:
+
+Dumper.dll
+Glob.dll
+mswsock.dll
+perl512.dll
+vmclientcore.dll
+vmwarewui.dll
+virtualbox.dll
+qtcorevbox4.dll
+vboxvmm.dll
+netredirect.dll
+atmfd.dll
+cdd.dll
+rdpdd.dll
+vga.dll
+workerdd.dll
+msvbvm60.dll
+
+Credits: Rake (Guided Hacking Admin)
+
+
