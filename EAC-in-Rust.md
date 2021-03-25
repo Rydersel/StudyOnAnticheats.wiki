@@ -81,3 +81,19 @@ One known bypass to EAC's HWID ban system is using Nvidia's cloud gaming service
 
 `Registry\Machine\Software\Microsoft\Windows NT\CurrentVersion\Windows Activation Technologies\AdminObject\Store`
 
+**Code Snippets from EAC:**
+
+
+Checking for following drivers:
+
+`LOBYTE(v11) = 1;
+if ( !(unsigned int)strstr2((__int64)&a1, (const char *)(StringTable + 8038), v11) )// Dbgv.sys
+    break;
+LOBYTE(v16) = 1;
+if ( !(unsigned int)strstr2((__int64)&a1, (const char *)(StringTable + 8047), v16) )// PROCMON23.sys
+    break;
+LOBYTE(v17) = 1;
+if ( !(unsigned int)strstr2((__int64)&a1, (const char *)(StringTable + 8061), v17) )// dbk64.sys
+    break;
+`
+
