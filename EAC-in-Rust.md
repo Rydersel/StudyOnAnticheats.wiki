@@ -23,4 +23,14 @@ Dumper.dll, Glob.dll, mswsock.dll, perl512.dll, vmclientcore.dll, vmwarewui.dll,
 
 HWID blacklisting/banning in Rust: 
 
-One of EAC's most well-known and most controversial features is its ability to not just ban a user's account but the actual hardware on their machine. This was created specifically for free games like Fortnite to prevent cheaters from infinitely creating new accounts. With this system said cheater in theory would have to buy a completely new computer in order to cheat again. Notice I said in theory though, as, with any type of Anti-Cheat, people will find a bypass. Cheaters began using programs to spoof their hardware's information (commonly referred to as the hardware's ID, HWID for short). Facepunch responded fast though upgrading their EAC to be able to detect most of the methods the HWID spoofers of the time were using and banning these users.
+One of EAC's most well-known and most controversial features is its ability to not just ban a user's account but the actual hardware on their machine. This was created specifically for free games like Fortnite to prevent cheaters from infinitely creating new accounts. With this system said cheater in theory would have to buy a completely new computer in order to cheat again. Notice I said in theory though, as, with any type of Anti-Cheat, people will find a bypass. Cheaters began using programs to spoof their hardware's information (commonly referred to as the hardware's ID, HWID for short). Facepunch responded fast though upgrading their EAC to be able to detect most of the methods the HWID spoofers of the time were using and banning these users. Thus began the cat and mouse race of a new method of spoofing being discovered and EAC eventually patching it. This brings us to today where finding a truly undetected spoofer is quite rare and even the spoofers that are truly undetected end up getting detected every couple of weeks. 
+
+What is EAC detecting:
+
+People are always debating what piece of hardware EAC is logging, the truth is it's not which piece, it's which pieces. Though not certain it is widely agreed that EAC logs and saves your storage device's serials (HDD or SSD). Less known though prooved through code dumps is that EAC also logs and saves users mac addresses, WMI, Registry, System Manufacturer, BIOS Version, BIOS Vendor, ComputerHardwareId, DriverDesc, and more. Though many of these can be changed with very little effort the idea is redundancy. All EAC needs is a couple of these values to match a blacklisted value for your account to be flagged.
+
+Using Geforce Now:
+
+
+
+
