@@ -64,6 +64,82 @@ EAC does not IP ban at the moment due to the fact that many people's IP changes 
 **Using Geforce Now:**
 
 One known bypass to EAC's HWID ban system is using Nvidia's cloud gaming service. Since you are streaming the game from a different computer EAC is unable to match you with a blacklisted HWID. Since EAC and Facepunch specifically would lose a lot of users by banning the use of Geforce Now completely it is still safe to use. This method does have cons though with the main one being that unless you have great internet you will have a pretty crappy time.
+
+***
+**EAC Integrity Checks:**
+
+One of EAC's tools to prevent the modification of its process is through periodic integrity checks. Though nearly every modern application uses some type of integrity checking system EAC does it a bit differently.
+
+EAC's Integrity Check Function:
+
+Eac's Integrity Function has been exposed numerous times through code dumps but is heavily obfusicated.
+
+
+
+Obfusicated Function:
+
+`
+mov     [rsp+arg_8], rbx
+ror     r9w, 2
+lea     r9, ds:588F66C5h[rdx*4]
+sar     r9d, cl
+bts     r9, 1Fh
+mov     [rsp+arg_10], rbp
+lea     r9, ds:0FFFFFFFFC17008A9h[rsi*2]
+sbb     r9d, 2003FCE1h
+shrd    r9w, cx, cl
+shl     r9w, cl
+mov     [rsp+arg_18], rsi
+cmc
+mov     r9, cs:EasyAntiCheatBase
+`
+
+Deobfusicated EAC Integrity Check (C++)
+Credit: Deobfusicated by Secret.club team with help from Capstone
+
+`
+bool check_driver_integrity()
+{
+    if ( !peac_base || !eac_size || !peac_driver_copy_base || !peac_copy_nt_headers )
+        return false;
+
+    bool not_modified = true;
+
+    const auto  num_sections     = peac_copy_nt_headers->FileHeader.NumberOfSections;
+    const auto* psection_headers = IMAGE_FIRST_SECTION( peac_copy_nt_headers );
+
+    // Loop through all sections from EasyAntiCheat.sys
+    for ( WORD i = 0; i < num_sections; ++i )
+    {
+        const auto characteristics = psection_headers[ i ].Characteristics;
+
+        // Ignore paged sections
+        if ( psection_headers[ i ].SizeOfRawData != 0 && READABLE_NOT_PAGED_SECTION( characteristics ) )
+        {
+            // Skip .rdata and writable sections
+            if ( !WRITABLE_SECTION( characteristics ) && ( *reinterpret_cast< ULONG* >( psection_headers[ i ].Name ) != 'adr.' ) )
+            {
+                auto psection      = reinterpret_cast< const void* >( peac_base + psection_headers[ i ].VirtualAddress );
+                auto psection_copy = reinterpret_cast< const void* >( peac_driver_copy_base + psection_headers[ i ].VirtualAddress );
+
+                const auto virtual_size = psection_headers[ i ].VirtualSize & 0xFFFFFFF0;
+
+                // Compare the original section with its copy
+                if ( memcmp( psection, psection_copy, virtual_size ) != 0 )
+                {
+                    // Uh oh
+                    not_modified = false;
+                    break;
+                }
+            }
+        }
+    }
+
+    return not_modified;
+}
+`
+The takeaway from the above code is that EAC allocates to a pool before making a copy of itself. It then compares the bytes of EAC.sys with the bytes from the version on your machine. The function will then return false if the module was patched.
+
 ***
 **HWID Registry Key Locations:**
 
