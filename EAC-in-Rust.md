@@ -95,7 +95,7 @@ mov     r9, cs:EasyAntiCheatBase
 `
 
 Deobfusicated EAC Integrity Check (C++)
-Credit: Deobfusicated by Secret.club team with help from Capstone
+Credit: Deobfusicated by iPower with help from Capstone
 
 `
 bool check_driver_integrity()
@@ -138,7 +138,7 @@ bool check_driver_integrity()
     return not_modified;
 }
 `
-The takeaway from the above code is that EAC allocates to a pool before making a copy of itself. It then compares the bytes of EAC.sys with the bytes from the version on your machine. The function will then return false if the module was patched.
+The takeaway from the above code is that EAC allocates to a pool before making a copy of itself. It then compares the bytes of EAC.sys with the bytes from the version on your machine. 
 
 ***
 **HWID Registry Key Locations:**
