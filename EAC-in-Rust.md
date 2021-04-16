@@ -72,7 +72,7 @@ One of EAC's tools to prevent the modification of its process is through periodi
 
 EAC's Integrity Check Function:
 
-Eac's Integrity Function has been exposed numerous times through code dumps but is heavily obfusicated.
+Eac's Integrity Function has been exposed numerous times through code dumps but is heavily obfuscated.
 
 
 
@@ -100,6 +100,8 @@ Credit: Deobfusicated by iPower with help from Capstone
 `
 bool check_driver_integrity()
 {
+***
+
     if ( !peac_base || !eac_size || !peac_driver_copy_base || !peac_copy_nt_headers )
         return false;
 
