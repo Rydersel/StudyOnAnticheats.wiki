@@ -98,6 +98,7 @@ Deobfusicated EAC Integrity Check (C++)
 Credit: Deobfusicated by iPower with help from Capstone
 
 `
+
 bool check_driver_integrity()
 {
 
