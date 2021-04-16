@@ -79,19 +79,19 @@ Eac's Integrity Function has been exposed numerous times through code dumps but 
 Obfusicated Function:
 
 `
-mov     [rsp+arg_8], rbx
-ror     r9w, 2
-lea     r9, ds:588F66C5h[rdx*4]
-sar     r9d, cl
-bts     r9, 1Fh
-mov     [rsp+arg_10], rbp
-lea     r9, ds:0FFFFFFFFC17008A9h[rsi*2]
-sbb     r9d, 2003FCE1h
-shrd    r9w, cx, cl
-shl     r9w, cl
-mov     [rsp+arg_18], rsi
-cmc
-mov     r9, cs:EasyAntiCheatBase
+    mov     [rsp+arg_8], rbx
+    ror     r9w, 2
+    lea     r9, ds:588F66C5h[rdx*4]
+    sar     r9d, cl
+    bts     r9, 1Fh
+    mov     [rsp+arg_10], rbp
+    lea     r9, ds:0FFFFFFFFC17008A9h[rsi*2]
+    sbb     r9d, 2003FCE1h
+    shrd    r9w, cx, cl
+    shl     r9w, cl
+    mov     [rsp+arg_18], rsi
+    cmc
+    mov     r9, cs:EasyAntiCheatBase
 `
 
 Deobfusicated EAC Integrity Check (C++)
