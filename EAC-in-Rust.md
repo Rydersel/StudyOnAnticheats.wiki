@@ -99,46 +99,46 @@ Credit: Deobfusicated by iPower with help from Capstone
 
 `
 
-'bool check_driver_integrity()
-{
-
-    if ( !peac_base || !eac_size || !peac_driver_copy_base || !peac_copy_nt_headers )
-        return false;
-
-    bool not_modified = true;
-
-    const auto  num_sections     = peac_copy_nt_headers->FileHeader.NumberOfSections;
-    const auto* psection_headers = IMAGE_FIRST_SECTION( peac_copy_nt_headers );
-
-    // Loop through all sections from EasyAntiCheat.sys
-    for ( WORD i = 0; i < num_sections; ++i )
+    bool check_driver_integrity()
     {
-        const auto characteristics = psection_headers[ i ].Characteristics;
 
-        // Ignore paged sections
-        if ( psection_headers[ i ].SizeOfRawData != 0 && READABLE_NOT_PAGED_SECTION( characteristics ) )
+        if ( !peac_base || !eac_size || !peac_driver_copy_base || !peac_copy_nt_headers )
+            return false;
+
+        bool not_modified = true;
+
+        const auto  num_sections     = peac_copy_nt_headers->FileHeader.NumberOfSections;
+        const auto* psection_headers = IMAGE_FIRST_SECTION( peac_copy_nt_headers );
+
+        // Loop through all sections from EasyAntiCheat.sys
+        for ( WORD i = 0; i < num_sections; ++i )
         {
-            // Skip .rdata and writable sections
-            if ( !WRITABLE_SECTION( characteristics ) && ( *reinterpret_cast< ULONG* >( psection_headers[ i ].Name ) != 'adr.' ) )
+            const auto characteristics = psection_headers[ i ].Characteristics;
+
+            // Ignore paged sections
+            if ( psection_headers[ i ].SizeOfRawData != 0 && READABLE_NOT_PAGED_SECTION( characteristics ) )
             {
-                auto psection      = reinterpret_cast< const void* >( peac_base + psection_headers[ i ].VirtualAddress );
-                auto psection_copy = reinterpret_cast< const void* >( peac_driver_copy_base + psection_headers[ i ].VirtualAddress );
-
-                const auto virtual_size = psection_headers[ i ].VirtualSize & 0xFFFFFFF0;
-
-                // Compare the original section with its copy
-                if ( memcmp( psection, psection_copy, virtual_size ) != 0 )
+                // Skip .rdata and writable sections
+                if ( !WRITABLE_SECTION( characteristics ) && ( *reinterpret_cast< ULONG* >( psection_headers[ i ].Name ) != 'adr.' ) )
                 {
-                    // Uh oh
-                    not_modified = false;
-                    break;
+                    auto psection      = reinterpret_cast< const void* >( peac_base + psection_headers[ i ].VirtualAddress );
+                    auto psection_copy = reinterpret_cast< const void* >( peac_driver_copy_base + psection_headers[ i ].VirtualAddress );
+
+                    const auto virtual_size = psection_headers[ i ].VirtualSize & 0xFFFFFFF0;
+
+                    // Compare the original section with its copy
+                    if ( memcmp( psection, psection_copy, virtual_size ) != 0 )
+                    {
+                        // Uh oh
+                        not_modified = false;
+                        break;
+                    }
                 }
             }
         }
-    }
 
-    return not_modified;
-}
+        return not_modified;
+    }
 `
 The takeaway from the above code is that EAC allocates to a pool before making a copy of itself. It then compares the bytes of EAC.sys with the bytes from the version on your machine. 
 
