@@ -100,7 +100,6 @@ Credit: Deobfusicated by iPower with help from Capstone
 `
 bool check_driver_integrity()
 {
-***
 
     if ( !peac_base || !eac_size || !peac_driver_copy_base || !peac_copy_nt_headers )
         return false;
